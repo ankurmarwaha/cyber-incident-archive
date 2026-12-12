@@ -1,0 +1,88 @@
+{
+  "attack_type": {
+    "ransomware": "Ransomware / extortion",
+    "data_breach": "Data breach / theft",
+    "ddos": "DDoS (denial of service)",
+    "phishing_bec": "Phishing / business email compromise",
+    "supply_chain": "Supply chain / third-party",
+    "espionage": "Espionage (state-linked)",
+    "destructive": "Destructive / wiper",
+    "credential_stuffing": "Credential stuffing / account takeover",
+    "insider": "Insider",
+    "defacement": "Website defacement",
+    "malware_outbreak": "Malware outbreak / worm",
+    "accidental_exposure": "Accidental exposure (not an attack)"
+  },
+  "root_cause": {
+    "stolen_credentials": "Stolen or reused credentials",
+    "phishing": "Phishing",
+    "unpatched_vulnerability": "Unpatched vulnerability",
+    "misconfiguration": "Misconfiguration",
+    "exposed_api_or_service": "Exposed API or service",
+    "third_party_compromise": "Third-party / supplier compromise",
+    "social_engineering": "Social engineering (phone, helpdesk)",
+    "insider": "Insider action",
+    "lost_media": "Lost or mishandled media",
+    "weak_or_default_credentials": "Weak or default passwords",
+    "unknown": "Not publicly disclosed",
+    "not_applicable": "Not applicable (flood or outbreak)"
+  },
+  "sector": {
+    "government": "Government",
+    "defence": "Defence",
+    "health": "Health care",
+    "finance": "Finance and insurance",
+    "superannuation": "Superannuation",
+    "telecommunications": "Telecommunications",
+    "education": "Education and research",
+    "retail": "Retail and e-commerce",
+    "transport_logistics": "Transport and logistics",
+    "energy_utilities": "Energy and utilities",
+    "manufacturing": "Manufacturing and food",
+    "media": "Media and entertainment",
+    "legal_professional": "Legal and professional services",
+    "technology": "Technology and software",
+    "politics": "Politics and parliament",
+    "multiple": "Multiple sectors"
+  },
+  "location": {
+    "AU": "Australia",
+    "US": "United States",
+    "GB": "United Kingdom",
+    "EE": "Estonia",
+    "IR": "Iran",
+    "UA": "Ukraine",
+    "DK": "Denmark",
+    "BR": "Brazil",
+    "GLOBAL": "Worldwide"
+  },
+  "au_state": {
+    "NSW": "New South Wales",
+    "VIC": "Victoria",
+    "QLD": "Queensland",
+    "WA": "Western Australia",
+    "SA": "South Australia",
+    "TAS": "Tasmania",
+    "ACT": "Australian Capital Territory",
+    "NT": "Northern Territory",
+    "NATIONAL": "National"
+  },
+  "impact_band": {
+    "under_10k": "Under 10,000 people",
+    "10k_100k": "10,000 – 100,000",
+    "100k_1m": "100,000 – 1 million",
+    "1m_10m": "1 – 10 million",
+    "over_10m": "Over 10 million",
+    "service_disruption": "Service disruption (no data count)",
+    "unknown": "Unknown"
+  },
+  "certainty": {
+    "known": "Known (sourced)",
+    "reported": "Reported, not confirmed",
+    "not_disclosed": "Not publicly disclosed"
+  },
+  "scope": {
+    "australia": "Australian incident",
+    "global_landmark": "Global landmark"
+  }
+}

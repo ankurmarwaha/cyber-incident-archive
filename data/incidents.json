@@ -1,0 +1,1473 @@
+[
+  {
+    "id": "1988-morris-worm",
+    "title": "Morris Worm",
+    "victim": "Early internet (universities, research and military computers)",
+    "scope": "global_landmark",
+    "year": 1988,
+    "attack_types": ["malware_outbreak"],
+    "sector": "education",
+    "victim_country": "US",
+    "countries_affected": ["US"],
+    "dates": { "occurred": "1988-11-02", "discovered": "1988-11-02", "disclosed": "1988-11" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "An estimated several thousand of the roughly 60,000 computers then on the internet were slowed or crashed." },
+    "public": {
+      "summary": "One of the first worms to spread across the internet. A graduate student released a self-copying program that reinfected machines over and over, slowing many of the internet's computers to a crawl.",
+      "what_it_means": "It showed that one program could disrupt a whole network of connected computers, the idea behind most later outbreaks.",
+      "outcome": "Robert Tappan Morris became the first person convicted under the US Computer Fraud and Abuse Act. The incident led to the creation of CERT/CC, the first computer emergency response team."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "Exploited a debug mode in sendmail, a buffer overflow in the fingerd service, and weak passwords on rsh/rexec.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Exploit sendmail debug mode or fingerd buffer overflow to run code on a remote host", "attack_technique": "T1210" },
+        { "step": "Guess weak user passwords and use trusted-host relationships to spread", "attack_technique": "T1110" },
+        { "step": "Copy itself to new hosts; a flaw in the reinfection check caused repeated infection", "attack_technique": null }
+      ],
+      "malware": ["Morris worm"],
+      "fix_response": { "detail": "System administrators patched sendmail and fingerd and disconnected machines; researchers at Berkeley and MIT published fixes within days.", "certainty": "known" },
+      "lessons": ["Disable debug features in production services", "Enforce strong passwords", "Coordinated incident response needs a central body (led to CERT/CC)"]
+    },
+    "sources": [
+      { "publisher": "US Court of Appeals, Second Circuit", "title": "United States v. Morris (1991)", "date": "1991", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2000-iloveyou",
+    "title": "ILOVEYOU email worm",
+    "victim": "ILOVEYOU worm (worldwide)",
+    "scope": "global_landmark",
+    "year": 2000,
+    "attack_types": ["malware_outbreak", "phishing_bec"],
+    "sector": "multiple",
+    "victim_country": "GLOBAL",
+    "countries_affected": ["GLOBAL", "AU"],
+    "dates": { "occurred": "2000-05-04", "discovered": "2000-05-04", "disclosed": "2000-05-04" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Tens of millions of Windows computers infected within days; many organisations shut down email systems." },
+    "public": {
+      "summary": "An email with the subject \"ILOVEYOU\" and an attachment posing as a love letter. Opening it overwrote files and emailed itself to everyone in the victim's address book, so it spread around the world within hours.",
+      "what_it_means": "Don't open unexpected attachments, even from people you know: their account or computer may be sending them.",
+      "outcome": "Traced to a student in the Philippines, who was not prosecuted because the country had no computer-crime law at the time. The Philippines passed one soon after."
+    },
+    "technical": {
+      "root_cause": { "value": "phishing", "detail": "A VBScript attachment (LOVE-LETTER-FOR-YOU.TXT.vbs) relied on Windows hiding known file extensions so it looked like a text file.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "User opens the .vbs attachment", "attack_technique": "T1204.002" },
+        { "step": "Script overwrites media files and sends itself to all Outlook contacts", "attack_technique": "T1534" }
+      ],
+      "malware": ["ILOVEYOU / Love Bug"],
+      "lessons": ["Show file extensions by default", "Block script attachments at the mail gateway", "User awareness of unexpected attachments"]
+    },
+    "sources": [
+      { "publisher": "Wikipedia", "title": "ILOVEYOU", "date": null, "url": "https://en.wikipedia.org/wiki/ILOVEYOU" }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2007-estonia-ddos",
+    "title": "Cyber attacks on Estonia",
+    "victim": "Estonian government, banks and media",
+    "scope": "global_landmark",
+    "year": 2007,
+    "attack_types": ["ddos", "defacement"],
+    "sector": "government",
+    "victim_country": "EE",
+    "countries_affected": ["EE"],
+    "dates": { "occurred": "2007-04-27", "discovered": "2007-04-27", "disclosed": "2007-04" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Weeks of disruption to government, parliament, bank and news websites." },
+    "public": {
+      "summary": "After Estonia moved a Soviet-era war memorial in Tallinn, waves of traffic floods knocked government, bank and media websites offline for about three weeks. It is often described as the first cyber attack on a whole country.",
+      "what_it_means": "A country that relies heavily on online services can be disrupted without any physical attack.",
+      "outcome": "Widely blamed on Russian-linked actors; Russia denied involvement. NATO set up its Cooperative Cyber Defence Centre of Excellence in Tallinn the following year."
+    },
+    "technical": {
+      "root_cause": { "value": "not_applicable", "detail": "Traffic floods from botnets and volunteers; no intrusion was needed.", "certainty": "known" },
+      "threat_actor": { "name": "Russian-linked actors", "attributed_by": "Estonian government and media reports; not formally proven", "certainty": "reported" },
+      "lessons": ["DDoS mitigation and upstream filtering for critical services", "International cooperation on cyber defence"]
+    },
+    "sources": [
+      { "publisher": "Wikipedia", "title": "2007 cyberattacks on Estonia", "date": null, "url": "https://en.wikipedia.org/wiki/2007_cyberattacks_on_Estonia" }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2010-stuxnet",
+    "title": "Stuxnet",
+    "victim": "Natanz uranium enrichment facility",
+    "scope": "global_landmark",
+    "year": 2010,
+    "attack_types": ["espionage", "destructive"],
+    "sector": "energy_utilities",
+    "victim_country": "IR",
+    "countries_affected": ["IR", "GLOBAL"],
+    "dates": { "occurred": null, "discovered": "2010-06", "disclosed": "2010-07" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Reported to have damaged a significant number of uranium-enrichment centrifuges." },
+    "public": {
+      "summary": "A highly sophisticated piece of malware built to physically sabotage Iran's nuclear programme. It secretly changed the speed of uranium centrifuges while showing operators that everything looked normal.",
+      "what_it_means": "The first widely known case of malware causing physical damage to industrial equipment.",
+      "outcome": "Never officially claimed. News reports attributed it to a joint US–Israeli operation."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Believed to have reached the air-gapped facility on infected removable media, likely via contractors.", "certainty": "reported" },
+      "attack_chain": [
+        { "step": "Spread via infected USB drives using a Windows shortcut (LNK) flaw", "attack_technique": "T1091" },
+        { "step": "Spread across networks using print spooler and other Windows zero-days", "attack_technique": "T1210" },
+        { "step": "Modify Siemens Step7 PLC code to change centrifuge speeds while replaying normal sensor values", "attack_technique": null }
+      ],
+      "cves": ["CVE-2010-2568", "CVE-2010-2729"],
+      "threat_actor": { "name": "United States and Israel (\"Operation Olympic Games\")", "attributed_by": "Media reporting; never officially confirmed", "certainty": "reported" },
+      "malware": ["Stuxnet"],
+      "detection": { "detail": "First identified by the Belarusian security firm VirusBlokAda.", "certainty": "known" },
+      "lessons": ["Air gaps can be bridged by removable media", "Industrial control systems need integrity monitoring"]
+    },
+    "sources": [
+      { "publisher": "Wikipedia", "title": "Stuxnet", "date": null, "url": "https://en.wikipedia.org/wiki/Stuxnet" }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2011-distribute-it",
+    "title": "Distribute.IT hosting attack",
+    "victim": "Distribute.IT",
+    "scope": "australia",
+    "year": 2011,
+    "attack_types": ["destructive"],
+    "sector": "technology",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2011-06", "discovered": "2011-06", "disclosed": "2011-06" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": ["Website data", "Email"], "description": "Thousands of customer websites and their backups were destroyed." },
+    "public": {
+      "summary": "Attackers broke into Australian web host Distribute.IT and deleted customer websites, email and backups. Many small businesses permanently lost their sites.",
+      "what_it_means": "If your website or data lives with one provider, keep your own copy somewhere else.",
+      "outcome": "The company could not recover the data and sold its customer base to another provider."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "lessons": ["Keep offline / immutable backups separate from production systems"]
+    },
+    "sources": [
+      { "publisher": "Australian media", "title": "Coverage of Distribute.IT attack, June 2011", "date": "2011-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2013-target",
+    "title": "Target payment card breach",
+    "victim": "Target Corporation",
+    "scope": "global_landmark",
+    "year": 2013,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "retail",
+    "victim_country": "US",
+    "countries_affected": ["US"],
+    "dates": { "occurred": "2013-11", "discovered": "2013-12", "disclosed": "2013-12-19" },
+    "impact": { "people_affected": 110000000, "impact_band": "over_10m", "data_types": ["Payment card numbers", "Names", "Email addresses", "Phone numbers"], "description": "About 40 million payment cards and personal details of about 70 million customers." },
+    "public": {
+      "summary": "During the 2013 holiday season, criminals installed malware on Target's checkout terminals and stole card details from tens of millions of shoppers.",
+      "what_it_means": "A company's security is only as strong as its suppliers' access to its network.",
+      "outcome": "Target's CEO and CIO resigned. Target paid an $18.5 million multi-state settlement plus other settlements with banks and customers."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Attackers used network credentials stolen from Target's heating and air-conditioning contractor.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Phish an HVAC contractor and steal its Target vendor-portal credentials", "attack_technique": "T1566" },
+        { "step": "Log in with the vendor credentials", "attack_technique": "T1078" },
+        { "step": "Move from the vendor zone to point-of-sale systems", "attack_technique": "T1021" },
+        { "step": "Install RAM-scraping malware on POS terminals and exfiltrate card data", "attack_technique": "T1005" }
+      ],
+      "malware": ["BlackPOS / Kaptoxa"],
+      "detection": { "detail": "Target's monitoring tools reportedly raised alerts that were not acted on; the breach was confirmed after a notification from the US government.", "certainty": "reported" },
+      "lessons": ["Segment vendor access away from payment systems", "Act on security alerts", "Use point-to-point encryption for card data"]
+    },
+    "sources": [
+      { "publisher": "US Senate Committee on Commerce", "title": "A \"Kill Chain\" Analysis of the 2013 Target Data Breach", "date": "2014-03", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2013-yahoo",
+    "title": "Yahoo account breaches",
+    "victim": "Yahoo",
+    "scope": "global_landmark",
+    "year": 2013,
+    "attack_types": ["data_breach"],
+    "sector": "technology",
+    "victim_country": "US",
+    "countries_affected": ["GLOBAL", "AU"],
+    "dates": { "occurred": "2013-08", "discovered": "2016", "disclosed": "2016-09" },
+    "impact": { "people_affected": 3000000000, "impact_band": "over_10m", "data_types": ["Names", "Email addresses", "Dates of birth", "Hashed passwords", "Security questions"], "description": "All roughly 3 billion Yahoo accounts were affected by the 2013 breach; a separate 2014 breach affected 500 million." },
+    "public": {
+      "summary": "The largest known data breach. Every Yahoo account that existed in 2013 had its details stolen, but the public only found out three years later.",
+      "what_it_means": "Old accounts you no longer use can still be breached. Close them, and don't reuse passwords or security answers.",
+      "outcome": "Verizon cut its purchase price for Yahoo by $350 million. The US SEC fined the company $35 million for failing to disclose. US prosecutors charged two Russian FSB officers and two hackers over the 2014 breach."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": "For the 2014 breach, prosecutors said attackers used spear-phishing to gain access and forged authentication cookies.", "certainty": "reported" },
+      "threat_actor": { "name": "Russian FSB officers and hired hackers (2014 breach)", "attributed_by": "US Department of Justice indictment, 2017", "certainty": "known" },
+      "dwell_time": { "detail": "Years: the 2013 breach was disclosed in 2016.", "certainty": "known" },
+      "lessons": ["Use modern password hashing (Yahoo used MD5 for many records)", "Disclose breaches promptly"]
+    },
+    "sources": [
+      { "publisher": "US Securities and Exchange Commission", "title": "Altaba (formerly Yahoo) charged with failing to disclose massive cybersecurity breach", "date": "2018-04", "url": null },
+      { "publisher": "US Department of Justice", "title": "Indictment of Russian FSB officers for Yahoo intrusion", "date": "2017-03", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2014-sony-pictures",
+    "title": "Sony Pictures hack",
+    "victim": "Sony Pictures Entertainment",
+    "scope": "global_landmark",
+    "year": 2014,
+    "attack_types": ["destructive", "data_breach"],
+    "sector": "media",
+    "victim_country": "US",
+    "countries_affected": ["US"],
+    "dates": { "occurred": "2014-11-24", "discovered": "2014-11-24", "disclosed": "2014-11" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": ["Employee records", "Emails", "Unreleased films"], "description": "Thousands of computers wiped; internal emails, staff data and unreleased films leaked." },
+    "public": {
+      "summary": "A group calling itself \"Guardians of Peace\" wiped Sony Pictures' computers and leaked staff emails and unreleased films, demanding Sony cancel the release of a comedy about North Korea's leader.",
+      "what_it_means": "Cyber attacks can be used to intimidate and embarrass, not just to steal money.",
+      "outcome": "The FBI attributed the attack to North Korea. The US later charged a North Korean programmer linked to the Lazarus Group."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "Lazarus Group (North Korea)", "attributed_by": "FBI, December 2014", "certainty": "known" },
+      "malware": ["Destover wiper"],
+      "lessons": ["Plan for destructive attacks, not just data theft", "Keep offline backups"]
+    },
+    "sources": [
+      { "publisher": "FBI", "title": "Update on Sony Investigation", "date": "2014-12-19", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2015-bureau-of-meteorology",
+    "title": "Bureau of Meteorology network compromise",
+    "victim": "Bureau of Meteorology",
+    "scope": "australia",
+    "year": 2015,
+    "attack_types": ["espionage"],
+    "sector": "government",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2015", "discovered": "2015", "disclosed": "2015-12" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": [], "description": "Network compromise; extent of data taken not disclosed." },
+    "public": {
+      "summary": "A foreign intelligence service broke into the Bureau of Meteorology's network, which connects to other government systems. The breach was first reported by the media in December 2015.",
+      "what_it_means": "Agencies that don't hold obvious secrets can still be targeted as a way into more sensitive networks.",
+      "outcome": "The Australian Cyber Security Centre's 2016 Threat Report confirmed the compromise by a foreign intelligence service. Media reports blamed China, which denied it."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "Foreign state intelligence service (media reports: China)", "attributed_by": "ACSC confirmed a foreign intelligence service; country named only in media reports", "certainty": "reported" },
+      "detection": { "detail": "ACSC found remote access malware used to search for and steal documents.", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Australian Cyber Security Centre", "title": "ACSC 2016 Threat Report", "date": "2016-10", "url": null },
+      { "publisher": "ABC News", "title": "Initial report of the Bureau of Meteorology hack", "date": "2015-12", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2016-census-night",
+    "title": "Census night outage (#CensusFail)",
+    "victim": "Australian Bureau of Statistics",
+    "scope": "australia",
+    "year": 2016,
+    "attack_types": ["ddos"],
+    "sector": "government",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2016-08-09", "discovered": "2016-08-09", "disclosed": "2016-08-10" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "The online census form was offline for about 40 hours on census night." },
+    "public": {
+      "summary": "On census night, the ABS took its online census form offline after a series of denial-of-service attacks combined with failures in its defences. No data was stolen, but millions of Australians couldn't complete the census online.",
+      "what_it_means": "Even small attacks can cause big outages if defences and backup plans haven't been tested.",
+      "outcome": "A review by the Prime Minister's cyber security adviser criticised planning by the ABS and its contractor IBM. IBM reached a settlement with the Commonwealth, reported to be more than $30 million."
+    },
+    "technical": {
+      "root_cause": { "value": "not_applicable", "detail": "Small DDoS floods coincided with a failed geo-blocking defence and a router fault; the ABS shut the site as a precaution.", "certainty": "known" },
+      "fix_response": { "detail": "Site restored after about 40 hours with improved DDoS protection.", "certainty": "known" },
+      "lessons": ["Test DDoS protections before high-profile events", "Have a tested failover plan", "Communicate quickly with the public"]
+    },
+    "sources": [
+      { "publisher": "Department of the Prime Minister and Cabinet", "title": "Review of the Events Surrounding the 2016 eCensus (MacGibbon review)", "date": "2016-11", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2016-red-cross-blood-service",
+    "title": "Red Cross Blood Service donor data exposure",
+    "victim": "Australian Red Cross Blood Service",
+    "scope": "australia",
+    "year": 2016,
+    "attack_types": ["accidental_exposure"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2016-09", "discovered": "2016-10", "disclosed": "2016-10-28" },
+    "impact": { "people_affected": 550000, "impact_band": "100k_1m", "data_types": ["Names", "Addresses", "Dates of birth", "Blood type", "Answers to eligibility questions, incl. sexual behaviour"], "description": "About 1.28 million records relating to roughly 550,000 blood donors." },
+    "public": {
+      "summary": "A contractor building the Blood Service's website left a backup of the donor database on a publicly accessible web server. It included sensitive answers from donor eligibility questionnaires.",
+      "what_it_means": "Not every breach involves hackers. Mistakes by contractors can expose very sensitive data.",
+      "outcome": "The Privacy Commissioner investigated and found the Blood Service had breached the Privacy Act. It apologised and strengthened oversight of contractors."
+    },
+    "technical": {
+      "root_cause": { "value": "misconfiguration", "detail": "A database backup file was placed in a publicly accessible web directory by the website contractor.", "certainty": "known" },
+      "detection": { "detail": "Found by a member of the public scanning for exposed files, who reported it via security researcher Troy Hunt.", "certainty": "known" },
+      "fix_response": { "detail": "File removed; copies held by the finder were deleted; the contractor's controls were reviewed.", "certainty": "known" },
+      "lessons": ["Never store production data on development or public servers", "Audit contractors' data handling"]
+    },
+    "sources": [
+      { "publisher": "Office of the Australian Information Commissioner", "title": "Investigation into the Australian Red Cross Blood Service data breach", "date": "2017-08", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2016-mbs-pbs-dataset",
+    "title": "Medicare (MBS/PBS) open dataset re-identification",
+    "victim": "Department of Health",
+    "scope": "australia",
+    "year": 2016,
+    "attack_types": ["accidental_exposure"],
+    "sector": "government",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2016-08", "discovered": "2016-09", "disclosed": "2016-09" },
+    "impact": { "people_affected": 2900000, "impact_band": "1m_10m", "data_types": ["Medicare and pharmaceutical claims history (de-identified)"], "description": "A 10% sample of Medicare and PBS claims data for about 2.9 million people." },
+    "public": {
+      "summary": "The Department of Health published supposedly anonymous Medicare and prescription records on a public open-data site. University of Melbourne researchers showed the encryption of doctor IDs could be reversed and that some patients could potentially be re-identified.",
+      "what_it_means": "\"Anonymous\" data can sometimes be traced back to real people when combined with other information.",
+      "outcome": "The dataset was taken down. The case was investigated by the Australian Information Commissioner and is widely cited in debates about open data."
+    },
+    "technical": {
+      "root_cause": { "value": "misconfiguration", "detail": "Weak de-identification: the method used to encrypt provider identifiers could be reversed.", "certainty": "known" },
+      "detection": { "detail": "Reported to the department by University of Melbourne researchers.", "certainty": "known" },
+      "lessons": ["Test de-identified datasets against re-identification before release"]
+    },
+    "sources": [
+      { "publisher": "University of Melbourne (Culnane, Rubinstein, Teague)", "title": "Health data in an open world", "date": "2017-12", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2016-defence-contractor-alf",
+    "title": "Defence contractor hack (\"APT Alf\")",
+    "victim": "Unnamed Australian aerospace engineering contractor",
+    "scope": "australia",
+    "year": 2016,
+    "attack_types": ["espionage", "data_breach"],
+    "sector": "defence",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2016-07", "discovered": "2016-11", "disclosed": "2017-10" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Commercially sensitive defence project data"], "description": "About 30GB of data, including information on the F-35, P-8 Poseidon and other defence projects (not classified)." },
+    "public": {
+      "summary": "Hackers spent months inside a small Australian defence contractor and took about 30GB of data, some relating to military aircraft and ships. The Australian Signals Directorate nicknamed the attacker \"Alf\".",
+      "what_it_means": "Small suppliers to big organisations are attractive targets because they hold valuable data but often have little security.",
+      "outcome": "Revealed publicly by an ASD staff member at a conference in 2017. The government said the stolen data was commercially sensitive but not classified."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "An internet-facing IT helpdesk portal was about a year out of date; systems also used default passwords such as admin/admin and guest/guest.", "certainty": "reported" },
+      "dwell_time": { "detail": "About four months (July to November 2016).", "certainty": "reported" },
+      "detection": { "detail": "Identified by ASD.", "certainty": "reported" },
+      "lessons": ["Patch internet-facing systems", "Change default passwords", "Defence supply chain needs minimum security standards"]
+    },
+    "sources": [
+      { "publisher": "Australian media", "title": "Reporting on ASD presentation at the Australian Information Security Association conference", "date": "2017-10", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2016-cba-lost-backup-tapes",
+    "title": "Commonwealth Bank lost backup tapes",
+    "victim": "Commonwealth Bank of Australia",
+    "scope": "australia",
+    "year": 2016,
+    "attack_types": ["accidental_exposure"],
+    "sector": "finance",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2016", "discovered": "2016", "disclosed": "2018-05" },
+    "impact": { "people_affected": 19800000, "impact_band": "over_10m", "data_types": ["Names", "Addresses", "Account numbers", "Transaction details"], "description": "Two tapes holding statement records for about 20 million accounts (2004–2014)." },
+    "public": {
+      "summary": "Two backup tapes holding years of customer statement data were lost while a subcontractor was due to destroy them. The bank didn't tell customers, and the incident only became public two years later through media reporting.",
+      "what_it_means": "Physical media like tapes and hard drives need to be tracked and destroyed securely, too.",
+      "outcome": "The bank said there was no evidence of misuse and that the tapes were most likely disposed of. The delay in telling customers was widely criticised."
+    },
+    "technical": {
+      "root_cause": { "value": "lost_media", "detail": "Tapes due for destruction by subcontractor Fuji Xerox could not be accounted for.", "certainty": "known" },
+      "lessons": ["Keep a chain of custody for media destruction", "Notify affected people promptly"]
+    },
+    "sources": [
+      { "publisher": "BuzzFeed News", "title": "Report on lost CBA data", "date": "2018-05", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2017-wannacry",
+    "title": "WannaCry ransomware outbreak",
+    "victim": "WannaCry (worldwide)",
+    "scope": "global_landmark",
+    "year": 2017,
+    "attack_types": ["ransomware", "malware_outbreak"],
+    "sector": "multiple",
+    "victim_country": "GLOBAL",
+    "au_states": ["VIC"],
+    "countries_affected": ["GLOBAL", "GB", "AU"],
+    "dates": { "occurred": "2017-05-12", "discovered": "2017-05-12", "disclosed": "2017-05-12" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "More than 200,000 computers in about 150 countries; UK hospitals cancelled appointments. In Australia, dozens of Victorian traffic cameras were later infected." },
+    "public": {
+      "summary": "A ransomware worm spread automatically between Windows computers worldwide, locking files and demanding Bitcoin. It hit the UK's National Health Service especially hard. In Australia, some businesses were affected and traffic cameras in Victoria were infected weeks later.",
+      "what_it_means": "Install updates promptly: a fix for the flaw WannaCry used had been available for two months.",
+      "outcome": "The US, UK and Australia publicly attributed it to North Korea in December 2017. A researcher stopped the spread by registering a \"kill switch\" domain found in the code."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "Used the leaked EternalBlue exploit against SMBv1, patched by Microsoft in MS17-010 in March 2017.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Scan for exposed SMB (port 445)", "attack_technique": "T1046" },
+        { "step": "Exploit EternalBlue to run code remotely", "attack_technique": "T1210" },
+        { "step": "Encrypt files and demand Bitcoin ransom", "attack_technique": "T1486" }
+      ],
+      "cves": ["CVE-2017-0144"],
+      "threat_actor": { "name": "Lazarus Group (North Korea)", "attributed_by": "US, UK and Australian governments, December 2017", "certainty": "known" },
+      "malware": ["WannaCry"],
+      "fix_response": { "detail": "Kill-switch domain registered by Marcus Hutchins halted spread; Microsoft released emergency patches even for unsupported Windows XP.", "certainty": "known" },
+      "lessons": ["Patch critical vulnerabilities quickly", "Disable SMBv1", "Don't expose SMB to the internet"]
+    },
+    "sources": [
+      { "publisher": "UK National Audit Office", "title": "Investigation: WannaCry cyber attack and the NHS", "date": "2017-10", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2017-notpetya",
+    "title": "NotPetya",
+    "victim": "NotPetya (Ukraine and worldwide)",
+    "scope": "global_landmark",
+    "year": 2017,
+    "attack_types": ["destructive", "supply_chain"],
+    "sector": "multiple",
+    "victim_country": "UA",
+    "au_states": ["TAS"],
+    "countries_affected": ["UA", "GLOBAL", "DK", "AU"],
+    "dates": { "occurred": "2017-06-27", "discovered": "2017-06-27", "disclosed": "2017-06-27" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Damage estimated at over US$10 billion worldwide. Maersk, Merck and others were badly hit; in Australia, Cadbury's Hobart factory stopped production." },
+    "public": {
+      "summary": "Malware disguised as ransomware, but built to destroy, spread from a hacked Ukrainian accounting program to companies worldwide. It crippled the shipping giant Maersk and halted production at Cadbury's chocolate factory in Hobart.",
+      "what_it_means": "A trusted software update can be the delivery route for an attack.",
+      "outcome": "The US, UK and Australia attributed it to the Russian military in February 2018. The US later charged GRU officers."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Attackers compromised the update server of M.E.Doc, Ukrainian tax software, and pushed malware through it.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Trojanised software update delivered to M.E.Doc users", "attack_technique": "T1195.002" },
+        { "step": "Steal credentials from memory (Mimikatz-style) and spread with PsExec/WMI", "attack_technique": "T1003" },
+        { "step": "Spread to unpatched machines with EternalBlue/EternalRomance", "attack_technique": "T1210" },
+        { "step": "Encrypt the master boot record with no working recovery", "attack_technique": "T1561" }
+      ],
+      "cves": ["CVE-2017-0144", "CVE-2017-0145"],
+      "threat_actor": { "name": "Sandworm (Russian GRU Unit 74455)", "attributed_by": "US, UK and Australian governments, 2018", "certainty": "known" },
+      "malware": ["NotPetya"],
+      "lessons": ["Limit administrator credential reuse across machines", "Segment networks", "Keep offline backups — Maersk recovered using a domain controller that was offline in Ghana by chance"]
+    },
+    "sources": [
+      { "publisher": "Australian Government", "title": "Attribution of NotPetya to the Russian military", "date": "2018-02", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2017-equifax",
+    "title": "Equifax data breach",
+    "victim": "Equifax",
+    "scope": "global_landmark",
+    "year": 2017,
+    "attack_types": ["data_breach"],
+    "sector": "finance",
+    "victim_country": "US",
+    "countries_affected": ["US", "GB"],
+    "dates": { "occurred": "2017-05", "discovered": "2017-07-29", "disclosed": "2017-09-07" },
+    "impact": { "people_affected": 147000000, "impact_band": "over_10m", "data_types": ["Names", "Social Security numbers", "Dates of birth", "Addresses", "Some driver's licence and card numbers"], "description": "Personal data of about 147 million people, mainly in the US." },
+    "public": {
+      "summary": "Hackers broke into credit bureau Equifax through an unpatched website flaw and stole the personal details of about 147 million people.",
+      "what_it_means": "Companies you never signed up with can hold your data. Consider freezing your credit file after a breach like this.",
+      "outcome": "Equifax agreed a settlement of up to about US$700 million with US regulators and states in 2019. The US charged four members of China's military in 2020."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "An Apache Struts flaw in a dispute-handling web portal was left unpatched for about two months after a fix was released.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Exploit Apache Struts on the online dispute portal", "attack_technique": "T1190" },
+        { "step": "Find stored credentials and query dozens of databases", "attack_technique": "T1552" },
+        { "step": "Exfiltrate data in small chunks over encrypted traffic", "attack_technique": "T1041" }
+      ],
+      "cves": ["CVE-2017-5638"],
+      "threat_actor": { "name": "China's People's Liberation Army (54th Research Institute)", "attributed_by": "US Department of Justice indictment, February 2020", "certainty": "known" },
+      "dwell_time": { "detail": "About 76 days.", "certainty": "known" },
+      "detection": { "detail": "Spotted after an expired certificate on a traffic-inspection device was renewed, revealing suspicious traffic.", "certainty": "known" },
+      "lessons": ["Maintain an accurate asset inventory so patches reach every system", "Don't let monitoring certificates expire", "Segment databases"]
+    },
+    "sources": [
+      { "publisher": "US Government Accountability Office", "title": "Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach", "date": "2018-08", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2018-pageup",
+    "title": "PageUp recruitment platform breach",
+    "victim": "PageUp",
+    "scope": "australia",
+    "year": 2018,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "technology",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU", "GLOBAL"],
+    "dates": { "occurred": "2018-05", "discovered": "2018-05", "disclosed": "2018-06" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Names", "Contact details", "Employment details of job applicants"], "description": "Job applicants of many large employers using the PageUp platform." },
+    "public": {
+      "summary": "Malware on the systems of Melbourne-based recruitment software company PageUp exposed details of job applicants for many large Australian employers that used its platform.",
+      "what_it_means": "When you apply for a job, your details are often held by a third-party software company, not just the employer.",
+      "outcome": "Several large employers suspended their careers websites while the breach was investigated."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": "Malware infection; entry point not disclosed.", "certainty": "not_disclosed" },
+      "detection": { "detail": "PageUp detected unusual activity on its IT infrastructure in May 2018.", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Australian media", "title": "Coverage of PageUp breach", "date": "2018-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2018-anu",
+    "title": "Australian National University breach",
+    "victim": "Australian National University",
+    "scope": "australia",
+    "year": 2018,
+    "attack_types": ["espionage", "data_breach", "phishing_bec"],
+    "sector": "education",
+    "victim_country": "AU",
+    "au_states": ["ACT"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2018-11", "discovered": "2019-05", "disclosed": "2019-06-04" },
+    "impact": { "people_affected": 200000, "impact_band": "100k_1m", "data_types": ["Names", "Addresses", "Dates of birth", "Tax file numbers", "Bank details", "Academic records"], "description": "Up to 19 years of personal records of students and staff — roughly 200,000 people." },
+    "public": {
+      "summary": "A highly skilled attacker broke into ANU's systems and took up to 19 years of student and staff records. The university published an unusually detailed public report on how the attack happened.",
+      "what_it_means": "Universities are targets for state-backed hackers, partly because of the future public servants and researchers who study there.",
+      "outcome": "No group was publicly named by the government. ANU's public incident report is regarded as a model of transparency."
+    },
+    "technical": {
+      "root_cause": { "value": "phishing", "detail": "A spear-phishing email to a senior staff member compromised their account simply by being previewed — no click was needed.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Spear-phishing email steals credentials when previewed", "attack_technique": "T1566.001" },
+        { "step": "Attacker builds \"attack stations\" inside the network on compromised machines", "attack_technique": "T1105" },
+        { "step": "Second phishing wave to gain more privileged accounts", "attack_technique": "T1534" },
+        { "step": "Access the enterprise systems domain and exfiltrate records", "attack_technique": "T1041" }
+      ],
+      "dwell_time": { "detail": "About six months (November 2018 to May 2019).", "certainty": "known" },
+      "detection": { "detail": "Found during a baseline network-hygiene exercise in April 2019.", "certainty": "known" },
+      "lessons": ["Previewing email can be enough to compromise an account", "Log and monitor administrator activity", "Publish detailed incident reports so others learn"]
+    },
+    "sources": [
+      { "publisher": "Australian National University", "title": "Incident Report on the Breach of the Australian National University's Administrative Systems", "date": "2019-10", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2019-parliament-house",
+    "title": "Parliament House and political parties breach",
+    "victim": "Parliament House network; Liberal, Labor and National parties",
+    "scope": "australia",
+    "year": 2019,
+    "attack_types": ["espionage"],
+    "sector": "politics",
+    "victim_country": "AU",
+    "au_states": ["ACT"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2019-02", "discovered": "2019-02", "disclosed": "2019-02-08" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": [], "description": "Compromise of the parliamentary network and major party networks months before a federal election." },
+    "public": {
+      "summary": "Months before the 2019 federal election, hackers got into the Australian Parliament House computer network and the networks of the three major political parties. The Prime Minister said a \"sophisticated state actor\" was responsible.",
+      "what_it_means": "Election periods attract foreign interference, including online.",
+      "outcome": "The government did not publicly name a country. Media reported that Australian intelligence concluded China was responsible."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "State actor (media reports: China)", "attributed_by": "Prime Minister said \"sophisticated state actor\"; country named only in media reports", "certainty": "reported" },
+      "fix_response": { "detail": "All parliamentary users had their passwords reset.", "certainty": "known" }
+    },
+    "sources": [
+      { "publisher": "Parliament of Australia", "title": "Prime Minister's statement to Parliament on the cyber incident", "date": "2019-02-18", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2019-canva",
+    "title": "Canva user data breach",
+    "victim": "Canva",
+    "scope": "australia",
+    "year": 2019,
+    "attack_types": ["data_breach"],
+    "sector": "technology",
+    "victim_country": "AU",
+    "au_states": ["NSW"],
+    "countries_affected": ["GLOBAL", "AU"],
+    "dates": { "occurred": "2019-05-24", "discovered": "2019-05-24", "disclosed": "2019-05-24" },
+    "impact": { "people_affected": 139000000, "impact_band": "over_10m", "data_types": ["Usernames", "Names", "Email addresses", "Hashed passwords (some)", "City and country"], "description": "About 139 million user accounts." },
+    "public": {
+      "summary": "A hacker stole account details of about 139 million users of Sydney-based design platform Canva. Passwords were scrambled with strong hashing, which limited the damage.",
+      "what_it_means": "Use a different password for every site so one breach doesn't open your other accounts.",
+      "outcome": "Canva forced password resets for affected users. The hacker, known as GnosticPlayers, was behind several other large breaches at the time."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "GnosticPlayers", "attributed_by": "Self-claimed to media", "certainty": "reported" },
+      "fix_response": { "detail": "Passwords were hashed with bcrypt; Canva reset passwords for affected accounts.", "certainty": "known" },
+      "lessons": ["Strong password hashing (bcrypt) limits harm when databases are stolen"]
+    },
+    "sources": [
+      { "publisher": "Canva", "title": "Security incident notice", "date": "2019-05", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2019-victorian-hospitals",
+    "title": "Victorian regional hospitals ransomware",
+    "victim": "Gippsland Health Alliance, South West Alliance of Rural Health and Barwon Health",
+    "scope": "australia",
+    "year": 2019,
+    "attack_types": ["ransomware"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["VIC"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2019-09-30", "discovered": "2019-09-30", "disclosed": "2019-10-01" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Hospital systems shut down across several regional Victorian health networks; some elective surgeries postponed." },
+    "public": {
+      "summary": "Ransomware hit health networks across regional Victoria, forcing hospitals to go back to paper records and postpone some non-urgent surgery.",
+      "what_it_means": "Attacks on hospitals can delay patient care, not just expose records.",
+      "outcome": "The Victorian Government said no ransom was paid. The Victorian Auditor-General later criticised the state of hospital cyber security."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "malware": ["Ryuk (reported)"],
+      "fix_response": { "detail": "Systems isolated and restored over several days.", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Victorian Government", "title": "Statements on health service cyber incident", "date": "2019-10", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2020-toll-group",
+    "title": "Toll Group ransomware attacks",
+    "victim": "Toll Group",
+    "scope": "australia",
+    "year": 2020,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "transport_logistics",
+    "victim_country": "AU",
+    "au_states": ["VIC"],
+    "countries_affected": ["AU", "GLOBAL"],
+    "dates": { "occurred": "2020-01-31", "discovered": "2020-01-31", "disclosed": "2020-02-03" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": ["Corporate data", "Employee information"], "description": "Two separate attacks in January and May 2020 disrupted parcel deliveries; data from the second attack was published online." },
+    "public": {
+      "summary": "Logistics company Toll was hit by ransomware twice in four months. The first attack disrupted parcel deliveries across Australia; in the second, attackers stole corporate data and published it.",
+      "what_it_means": "A company hit once may be hit again if the underlying weaknesses aren't fixed.",
+      "outcome": "Toll refused to pay a ransom in both cases."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "malware": ["MailTo / Netwalker (January)", "Nefilim (May)"],
+      "fix_response": { "detail": "Systems shut down and restored progressively; manual processes used in the meantime.", "certainty": "known" }
+    },
+    "sources": [
+      { "publisher": "Toll Group", "title": "Updates on cyber incidents", "date": "2020", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2020-copy-paste-compromises",
+    "title": "\"Copy-paste compromises\" state-based campaign",
+    "victim": "Australian government and organisations across sectors",
+    "scope": "australia",
+    "year": 2020,
+    "attack_types": ["espionage"],
+    "sector": "multiple",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2020", "discovered": "2020", "disclosed": "2020-06-19" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": [], "description": "A sustained campaign against governments, industry, essential services and political organisations." },
+    "public": {
+      "summary": "The Prime Minister announced that a sophisticated state-based actor was targeting Australian organisations across all levels of government and industry. The government's cyber centre published technical advice describing the methods as \"copy-paste\" because they reused publicly available tools.",
+      "what_it_means": "Many attacks rely on known, unpatched flaws. Prompt patching and multi-factor authentication stop most of them.",
+      "outcome": "The government did not publicly name the state. Media reported that China was believed responsible."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "Exploitation of known flaws in Telerik UI, Microsoft SharePoint, Citrix and Pulse Secure, plus spear-phishing.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Exploit internet-facing apps (Telerik UI, SharePoint, Citrix, Pulse Secure)", "attack_technique": "T1190" },
+        { "step": "Spear-phishing links, attachments and fake OAuth consent pages", "attack_technique": "T1566" },
+        { "step": "Install web shells for persistence", "attack_technique": "T1505.003" }
+      ],
+      "cves": ["CVE-2019-18935", "CVE-2019-0604", "CVE-2019-19781", "CVE-2019-11510"],
+      "threat_actor": { "name": "Sophisticated state-based actor (media reports: China)", "attributed_by": "Australian Government (state unnamed)", "certainty": "reported" },
+      "fix_response": { "detail": "ACSC Advisory 2020-008 published indicators of compromise and mitigations.", "certainty": "known" },
+      "lessons": ["Patch internet-facing systems within 48 hours of critical fixes", "Use multi-factor authentication for remote access"]
+    },
+    "sources": [
+      { "publisher": "Australian Cyber Security Centre", "title": "Advisory 2020-008: Copy-paste compromises", "date": "2020-06-19", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2020-lion",
+    "title": "Lion beverages ransomware",
+    "victim": "Lion",
+    "scope": "australia",
+    "year": 2020,
+    "attack_types": ["ransomware"],
+    "sector": "manufacturing",
+    "victim_country": "AU",
+    "au_states": ["NSW"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2020-06", "discovered": "2020-06", "disclosed": "2020-06" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Brewing and dairy operations disrupted; beer shortages reported." },
+    "public": {
+      "summary": "Drinks company Lion was hit by ransomware twice in June 2020, disrupting brewing and supply to pubs just as COVID restrictions were easing.",
+      "what_it_means": "Manufacturers depend on IT systems to run production, so ransomware can stop physical output.",
+      "outcome": "Lion did not report paying a ransom."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "malware": ["REvil / Sodinokibi (reported)"]
+    },
+    "sources": [
+      { "publisher": "Lion", "title": "Cyber incident updates", "date": "2020-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2020-service-nsw",
+    "title": "Service NSW email account breach",
+    "victim": "Service NSW",
+    "scope": "australia",
+    "year": 2020,
+    "attack_types": ["phishing_bec", "data_breach"],
+    "sector": "government",
+    "victim_country": "AU",
+    "au_states": ["NSW"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2020-03", "discovered": "2020-04", "disclosed": "2020-09" },
+    "impact": { "people_affected": 186000, "impact_band": "100k_1m", "data_types": ["Names", "Addresses", "Driver licence details", "Handwritten signatures", "Other forms and documents"], "description": "Personal information of about 186,000 customers found in 47 compromised staff email accounts." },
+    "public": {
+      "summary": "Criminals took over 47 Service NSW staff email accounts. The accounts held emails and attachments with personal details of about 186,000 customers.",
+      "what_it_means": "Email inboxes often hold years of sensitive documents. Organisations should not leave personal data sitting in email.",
+      "outcome": "The NSW Audit Office and a parliamentary inquiry criticised the agency's practices. Multi-factor authentication was rolled out for staff email."
+    },
+    "technical": {
+      "root_cause": { "value": "phishing", "detail": "Staff email accounts compromised through a phishing attack; MFA was not enforced at the time.", "certainty": "reported" },
+      "fix_response": { "detail": "Multi-factor authentication introduced for staff email.", "certainty": "known" },
+      "lessons": ["Enforce MFA on email", "Don't use email as a document store for customer data"]
+    },
+    "sources": [
+      { "publisher": "Service NSW", "title": "Cyber incident notifications", "date": "2020-09", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2020-solarwinds",
+    "title": "SolarWinds Orion supply chain attack",
+    "victim": "SolarWinds and its customers",
+    "scope": "global_landmark",
+    "year": 2020,
+    "attack_types": ["supply_chain", "espionage"],
+    "sector": "technology",
+    "victim_country": "US",
+    "countries_affected": ["US", "GLOBAL"],
+    "dates": { "occurred": "2020-03", "discovered": "2020-12", "disclosed": "2020-12-13" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Government and corporate email and documents"], "description": "About 18,000 customers installed the tainted update; a much smaller number, including US federal agencies, were actively exploited." },
+    "public": {
+      "summary": "Spies hid a backdoor inside a routine software update for SolarWinds' Orion IT monitoring product. Thousands of organisations installed it, and the attackers then quietly broke into selected US government agencies and companies.",
+      "what_it_means": "Even trusted software updates from legitimate vendors can be weaponised.",
+      "outcome": "The US government attributed it to Russia's foreign intelligence service (SVR) and imposed sanctions in April 2021."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Attackers broke into SolarWinds' build environment and inserted the SUNBURST backdoor into signed Orion updates.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Compromise the vendor's software build system", "attack_technique": "T1195.002" },
+        { "step": "Signed update with SUNBURST backdoor delivered to customers", "attack_technique": "T1553.002" },
+        { "step": "Backdoor waits ~2 weeks, then beacons via DNS", "attack_technique": "T1071.004" },
+        { "step": "Forge SAML tokens to access cloud email", "attack_technique": "T1606.002" }
+      ],
+      "threat_actor": { "name": "APT29 / Cozy Bear (Russian SVR)", "attributed_by": "US Government, April 2021", "certainty": "known" },
+      "malware": ["SUNBURST", "TEARDROP"],
+      "dwell_time": { "detail": "Many months — the build environment was reportedly accessed from 2019.", "certainty": "known" },
+      "detection": { "detail": "Discovered by security firm FireEye while investigating the theft of its own red-team tools.", "certainty": "known" },
+      "lessons": ["Secure and monitor software build pipelines", "Limit network access of monitoring tools", "Monitor identity providers for forged tokens"]
+    },
+    "sources": [
+      { "publisher": "CISA", "title": "Emergency Directive 21-01 and Alert AA20-352A", "date": "2020-12", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2021-nine-entertainment",
+    "title": "Nine Entertainment ransomware",
+    "victim": "Nine Entertainment",
+    "scope": "australia",
+    "year": 2021,
+    "attack_types": ["ransomware"],
+    "sector": "media",
+    "victim_country": "AU",
+    "au_states": ["NSW"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2021-03-28", "discovered": "2021-03-28", "disclosed": "2021-03-28" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Live TV broadcasts and newspaper production disrupted." },
+    "public": {
+      "summary": "A ransomware attack on Nine disrupted live television broadcasts, including its weekend breakfast show, and newspaper production.",
+      "what_it_means": "Media organisations rely on networked systems to get news to air.",
+      "outcome": "Nine moved staff to backup systems while restoring its network."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" }
+    },
+    "sources": [
+      { "publisher": "Nine / Australian media", "title": "Coverage of Nine cyber attack", "date": "2021-03", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2021-unitingcare-qld",
+    "title": "UnitingCare Queensland ransomware",
+    "victim": "UnitingCare Queensland",
+    "scope": "australia",
+    "year": 2021,
+    "attack_types": ["ransomware"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["QLD"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2021-04", "discovered": "2021-04", "disclosed": "2021-04" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Hospitals and aged care services reverted to manual processes." },
+    "public": {
+      "summary": "Ransomware hit UnitingCare Queensland, which runs hospitals and aged care facilities, forcing staff to switch to paper systems.",
+      "what_it_means": "Health and aged care providers are frequent ransomware targets.",
+      "outcome": "Systems were progressively restored over several weeks."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "malware": ["REvil / Sodinokibi (reported)"]
+    },
+    "sources": [
+      { "publisher": "UnitingCare Queensland", "title": "Cyber incident statements", "date": "2021-04", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2021-colonial-pipeline",
+    "title": "Colonial Pipeline ransomware",
+    "victim": "Colonial Pipeline",
+    "scope": "global_landmark",
+    "year": 2021,
+    "attack_types": ["ransomware"],
+    "sector": "energy_utilities",
+    "victim_country": "US",
+    "countries_affected": ["US"],
+    "dates": { "occurred": "2021-05-07", "discovered": "2021-05-07", "disclosed": "2021-05-08" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Largest fuel pipeline on the US East Coast shut down for about five days, causing fuel shortages." },
+    "public": {
+      "summary": "A ransomware attack led Colonial Pipeline to shut down the largest fuel pipeline on the US East Coast for about five days, causing panic buying and fuel shortages.",
+      "what_it_means": "Attacks on business IT systems can shut down critical infrastructure.",
+      "outcome": "Colonial paid about US$4.4 million in Bitcoin. The US Department of Justice later recovered most of it. The attack drove new US pipeline security rules."
+    },
+    "technical": {
+      "root_cause": { "value": "stolen_credentials", "detail": "A leaked password for an old VPN account that did not use multi-factor authentication.", "certainty": "known" },
+      "threat_actor": { "name": "DarkSide", "attributed_by": "FBI", "certainty": "known" },
+      "malware": ["DarkSide ransomware"],
+      "fix_response": { "detail": "Pipeline shut down as a precaution and restarted after about five days; ransom paid.", "certainty": "known" },
+      "lessons": ["Remove unused remote access accounts", "Require MFA on all VPN access", "Separate IT and operational technology networks"]
+    },
+    "sources": [
+      { "publisher": "US Senate", "title": "Testimony of Colonial Pipeline CEO Joseph Blount", "date": "2021-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2021-jbs",
+    "title": "JBS Foods ransomware",
+    "victim": "JBS (incl. JBS Australia)",
+    "scope": "global_landmark",
+    "year": 2021,
+    "attack_types": ["ransomware"],
+    "sector": "manufacturing",
+    "victim_country": "BR",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["US", "AU"],
+    "dates": { "occurred": "2021-05-30", "discovered": "2021-05-30", "disclosed": "2021-06" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Meat processing plants halted in the US and Australia." },
+    "public": {
+      "summary": "Ransomware hit JBS, the world's largest meat processor, shutting meatworks in the US and across Australia and standing down thousands of workers for several days.",
+      "what_it_means": "Attacks on a single large company can affect food supply chains in many countries.",
+      "outcome": "JBS paid US$11 million in ransom."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "REvil", "attributed_by": "FBI", "certainty": "known" },
+      "malware": ["REvil / Sodinokibi"]
+    },
+    "sources": [
+      { "publisher": "JBS USA", "title": "Statement on ransom payment", "date": "2021-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2021-cs-energy",
+    "title": "CS Energy ransomware",
+    "victim": "CS Energy",
+    "scope": "australia",
+    "year": 2021,
+    "attack_types": ["ransomware"],
+    "sector": "energy_utilities",
+    "victim_country": "AU",
+    "au_states": ["QLD"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2021-11-27", "discovered": "2021-11-27", "disclosed": "2021-11-30" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": [], "description": "Corporate network affected; electricity generation was not disrupted." },
+    "public": {
+      "summary": "Queensland government-owned electricity generator CS Energy was hit by ransomware on its corporate network. It isolated systems and power supply was not affected.",
+      "what_it_means": "Keeping business IT separate from the systems that run power stations helps prevent blackouts.",
+      "outcome": "Electricity generation continued normally."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "malware": ["Conti (reported)"],
+      "fix_response": { "detail": "Corporate network separated from critical control systems to protect generation.", "certainty": "known" },
+      "lessons": ["Segment IT and operational technology networks"]
+    },
+    "sources": [
+      { "publisher": "CS Energy", "title": "Cyber incident statements", "date": "2021-11", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2022-medlab-pathology",
+    "title": "Medlab Pathology (Australian Clinical Labs) ransomware",
+    "victim": "Australian Clinical Labs (Medlab Pathology)",
+    "scope": "australia",
+    "year": 2022,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NSW", "QLD"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2022-02", "discovered": "2022-02", "disclosed": "2022-07" },
+    "impact": { "people_affected": 223000, "impact_band": "100k_1m", "data_types": ["Names", "Medical and test records", "Medicare numbers", "Credit card numbers"], "description": "Data of about 223,000 people; some was published on the dark web." },
+    "public": {
+      "summary": "A ransomware group stole and published data from Medlab Pathology, a business owned by Australian Clinical Labs, including medical test results and card details.",
+      "what_it_means": "Health information is especially sensitive because it can't be changed once leaked.",
+      "outcome": "The Australian Information Commissioner started civil penalty proceedings against Australian Clinical Labs in 2023, including over delays in assessing and notifying the breach."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "Quantum ransomware group", "attributed_by": "Media reporting of leak-site claims", "certainty": "reported" },
+      "lessons": ["Assess and notify breaches within the legal time limits"]
+    },
+    "sources": [
+      { "publisher": "Office of the Australian Information Commissioner", "title": "Civil penalty proceedings against Australian Clinical Labs", "date": "2023-11", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2022-optus",
+    "title": "Optus data breach",
+    "victim": "Optus",
+    "scope": "australia",
+    "year": 2022,
+    "attack_types": ["data_breach"],
+    "sector": "telecommunications",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2022-09", "discovered": "2022-09", "disclosed": "2022-09-22" },
+    "impact": { "people_affected": 9500000, "impact_band": "1m_10m", "data_types": ["Names", "Dates of birth", "Phone numbers", "Email addresses", "Addresses", "Driver licence, passport and Medicare numbers (millions)"], "description": "Personal information of about 9.5 million current and former customers, including identity document numbers for millions." },
+    "public": {
+      "summary": "An attacker downloaded the personal details of millions of current and former Optus customers, including passport, driver licence and Medicare numbers for many, through an internet-facing system that didn't require a login.",
+      "what_it_means": "If your ID numbers leak, you may need to replace documents and watch for identity fraud. The breach led to Australia-wide changes to ID replacement and privacy laws.",
+      "outcome": "The media regulator ACMA took Optus to the Federal Court. Class actions followed. The breach drove large increases in Privacy Act penalties in late 2022."
+    },
+    "technical": {
+      "root_cause": { "value": "exposed_api_or_service", "detail": "An internet-facing API that returned customer data did not require authentication. ACMA alleged a coding error in access controls dating from 2018 was fixed on the main domain in 2021 but left in place on a dormant one.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Find an unauthenticated API endpoint on an exposed, dormant domain", "attack_technique": "T1190" },
+        { "step": "Enumerate customer IDs to download records one by one", "attack_technique": "T1119" }
+      ],
+      "fix_response": { "detail": "Endpoint shut down; Optus paid for replacement ID documents and credit monitoring. A ransom demand was made and then withdrawn by the poster.", "certainty": "known" },
+      "lessons": ["Inventory and decommission old internet-facing services", "Authenticate every API that returns personal data", "Rate-limit and monitor for enumeration", "Don't keep identity document numbers longer than needed"]
+    },
+    "sources": [
+      { "publisher": "Australian Communications and Media Authority", "title": "ACMA commences Federal Court proceedings against Optus", "date": "2024-05", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2022-medibank",
+    "title": "Medibank data breach",
+    "victim": "Medibank (incl. ahm)",
+    "scope": "australia",
+    "year": 2022,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2022-08", "discovered": "2022-10", "disclosed": "2022-10-13" },
+    "impact": { "people_affected": 9700000, "impact_band": "1m_10m", "data_types": ["Names", "Dates of birth", "Addresses", "Medicare numbers", "Health claims data"], "description": "Personal information of about 9.7 million current and former customers, including health claims for about 480,000." },
+    "public": {
+      "summary": "Criminals stole personal and health insurance claims data of about 9.7 million Medibank and ahm customers. When Medibank refused to pay a ransom, they published sensitive health claims online.",
+      "what_it_means": "Health data can be used to embarrass or extort people. Be wary of anyone contacting you claiming to have your medical details.",
+      "outcome": "Australia, the US and the UK sanctioned a Russian national over the attack in 2024. The Information Commissioner started civil penalty proceedings against Medibank, and class actions followed."
+    },
+    "technical": {
+      "root_cause": { "value": "stolen_credentials", "detail": "Credentials of an IT contractor's privileged account were saved to a personal browser profile, stolen by infostealer malware, and used to log into Medibank's VPN, which did not require MFA (as alleged by the OAIC).", "certainty": "reported" },
+      "attack_chain": [
+        { "step": "Infostealer malware on a contractor's personal device captures saved credentials", "attack_technique": "T1555.003" },
+        { "step": "Log into the VPN with valid credentials (no MFA)", "attack_technique": "T1133" },
+        { "step": "Access customer databases and exfiltrate about 520GB", "attack_technique": "T1041" },
+        { "step": "Extortion; data leaked on a dark-web site", "attack_technique": "T1657" }
+      ],
+      "threat_actor": { "name": "REvil-linked group (Russian national Aleksandr Ermakov sanctioned)", "attributed_by": "Australian Government sanctions, January 2024", "certainty": "known" },
+      "detection": { "detail": "Security alerts reportedly fired earlier but were not escalated; Medibank detected unusual activity in October 2022.", "certainty": "reported" },
+      "fix_response": { "detail": "Refused to pay the ransom on government advice; rolled out MFA and other controls.", "certainty": "known" },
+      "lessons": ["Require MFA on all remote access", "Stop staff saving work passwords in personal browsers", "Triage and escalate security alerts"]
+    },
+    "sources": [
+      { "publisher": "Office of the Australian Information Commissioner", "title": "Civil penalty proceedings against Medibank", "date": "2024-06", "url": null },
+      { "publisher": "Department of Foreign Affairs and Trade", "title": "Cyber sanctions in response to Medibank Private cyberattack", "date": "2024-01", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2022-mydeal",
+    "title": "MyDeal (Woolworths) data breach",
+    "victim": "MyDeal (Woolworths Group)",
+    "scope": "australia",
+    "year": 2022,
+    "attack_types": ["data_breach"],
+    "sector": "retail",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2022-10", "discovered": "2022-10", "disclosed": "2022-10-18" },
+    "impact": { "people_affected": 2200000, "impact_band": "1m_10m", "data_types": ["Names", "Email addresses", "Phone numbers", "Delivery addresses", "Some dates of birth"], "description": "About 2.2 million customers of the online marketplace." },
+    "public": {
+      "summary": "Someone used a stolen login to access the customer management system of MyDeal, an online marketplace owned by Woolworths, and took details of about 2.2 million customers.",
+      "what_it_means": "Leaked contact details are often used for convincing scam emails and texts.",
+      "outcome": "No payment or password data was involved, according to the company."
+    },
+    "technical": {
+      "root_cause": { "value": "stolen_credentials", "detail": "A compromised user credential was used to access the CRM system.", "certainty": "known" }
+    },
+    "sources": [
+      { "publisher": "Woolworths Group", "title": "ASX announcement on MyDeal data breach", "date": "2022-10", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-latitude-financial",
+    "title": "Latitude Financial data breach",
+    "victim": "Latitude Financial Services",
+    "scope": "australia",
+    "year": 2023,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "finance",
+    "victim_country": "AU",
+    "au_states": ["VIC"],
+    "countries_affected": ["AU", "GLOBAL"],
+    "dates": { "occurred": "2023-03", "discovered": "2023-03", "disclosed": "2023-03-16" },
+    "impact": { "people_affected": 14000000, "impact_band": "over_10m", "data_types": ["Driver licence numbers (about 7.9 million)", "Passport numbers", "Names", "Addresses", "Dates of birth", "Financial statements (some)"], "description": "About 14 million records across Australia and New Zealand, including about 7.9 million driver licence numbers." },
+    "public": {
+      "summary": "Hackers used a vendor employee's login to get into consumer lender Latitude Financial and stole about 14 million records, many going back years, including millions of driver licence numbers.",
+      "what_it_means": "Companies often keep your ID documents for years after you stop being a customer. You can ask them to delete old data.",
+      "outcome": "Latitude refused to pay the ransom. Australian and New Zealand privacy regulators opened a joint investigation."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Attackers used login credentials of an employee at a major vendor to reach Latitude's systems and two service providers.", "certainty": "known" },
+      "fix_response": { "detail": "Platforms taken offline for weeks; ransom refused; replacement ID documents offered.", "certainty": "known" },
+      "lessons": ["Limit vendor access to only what's needed", "Delete old customer ID data that's no longer required"]
+    },
+    "sources": [
+      { "publisher": "Latitude Financial", "title": "ASX announcements on cyber incident", "date": "2023-03", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-hwl-ebsworth",
+    "title": "HWL Ebsworth law firm ransomware",
+    "victim": "HWL Ebsworth",
+    "scope": "australia",
+    "year": 2023,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "legal_professional",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2023-04", "discovered": "2023-04-28", "disclosed": "2023-05" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Client legal files", "Government agency data"], "description": "About 1.1TB of data published, including files of dozens of federal government agencies." },
+    "public": {
+      "summary": "A ransomware group stole data from one of Australia's largest law firms and published part of it online, including documents belonging to many federal government departments that were the firm's clients.",
+      "what_it_means": "Organisations' data can leak through the professional advisers they share it with.",
+      "outcome": "The firm obtained a court injunction against sharing the stolen data. The government appointed a coordinator to manage the response."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "ALPHV / BlackCat", "attributed_by": "Leak-site claim reported by media", "certainty": "reported" },
+      "lessons": ["Government agencies should assess the security of law firms and other suppliers holding their data"]
+    },
+    "sources": [
+      { "publisher": "Australian media", "title": "Coverage of HWL Ebsworth breach", "date": "2023-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-moveit",
+    "title": "MOVEit Transfer mass exploitation",
+    "victim": "Progress Software MOVEit Transfer users",
+    "scope": "global_landmark",
+    "year": 2023,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "multiple",
+    "victim_country": "US",
+    "countries_affected": ["GLOBAL", "US", "GB"],
+    "dates": { "occurred": "2023-05-27", "discovered": "2023-05", "disclosed": "2023-05-31" },
+    "impact": { "people_affected": null, "impact_band": "over_10m", "data_types": ["Varied — payroll, health, government records"], "description": "Thousands of organisations; estimates of tens of millions of people affected." },
+    "public": {
+      "summary": "A ransomware gang exploited an unknown flaw in MOVEit, a popular file-transfer product, to steal files from thousands of organisations at once, then extorted them.",
+      "what_it_means": "You can be caught up in a breach because a company you deal with used a vulnerable piece of software.",
+      "outcome": "One of the largest data-theft campaigns ever. The US State Department offered a reward for information on the group."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "A zero-day SQL injection flaw in MOVEit Transfer's web application.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Exploit SQL injection in MOVEit Transfer web app", "attack_technique": "T1190" },
+        { "step": "Install the LEMURLOOT web shell", "attack_technique": "T1505.003" },
+        { "step": "Bulk-download stored files, then extort victims", "attack_technique": "T1657" }
+      ],
+      "cves": ["CVE-2023-34362"],
+      "threat_actor": { "name": "Cl0p", "attributed_by": "CISA and FBI advisory", "certainty": "known" },
+      "malware": ["LEMURLOOT web shell"],
+      "lessons": ["Don't keep files on transfer servers longer than needed", "Prioritise patching of internet-facing file transfer tools"]
+    },
+    "sources": [
+      { "publisher": "CISA / FBI", "title": "Advisory AA23-158A: CL0P Ransomware Gang Exploits CVE-2023-34362", "date": "2023-06", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-dp-world-australia",
+    "title": "DP World Australia port disruption",
+    "victim": "DP World Australia",
+    "scope": "australia",
+    "year": 2023,
+    "attack_types": ["data_breach"],
+    "sector": "transport_logistics",
+    "victim_country": "AU",
+    "au_states": ["NSW", "VIC", "QLD", "WA"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2023-11-10", "discovered": "2023-11-10", "disclosed": "2023-11-11" },
+    "impact": { "people_affected": null, "impact_band": "service_disruption", "data_types": ["Employee personal information"], "description": "Container terminals in Sydney, Melbourne, Brisbane and Fremantle halted for about three days; tens of thousands of containers delayed." },
+    "public": {
+      "summary": "A cyber incident forced DP World Australia, which handles roughly 40% of the country's container freight, to cut its port terminals off from the internet. Operations at four major ports stopped for about three days.",
+      "what_it_means": "Cyber attacks on logistics can delay goods reaching shops across the country.",
+      "outcome": "Operations resumed after about three days. DP World later confirmed employee data had been taken."
+    },
+    "technical": {
+      "root_cause": { "value": "unpatched_vulnerability", "detail": "Media reported possible exploitation of the \"Citrix Bleed\" flaw (CVE-2023-4966); DP World did not confirm the entry point.", "certainty": "reported" },
+      "fix_response": { "detail": "Disconnected from the internet to contain the incident, then restored systems.", "certainty": "known" }
+    },
+    "sources": [
+      { "publisher": "Australian Government National Cyber Security Coordinator", "title": "Statements on DP World incident", "date": "2023-11", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-st-vincents-health",
+    "title": "St Vincent's Health Australia data theft",
+    "victim": "St Vincent's Health Australia",
+    "scope": "australia",
+    "year": 2023,
+    "attack_types": ["data_breach"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NSW", "VIC", "QLD"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2023-12", "discovered": "2023-12-19", "disclosed": "2023-12-22" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": [], "description": "Some data stolen from the network; extent not disclosed at the time." },
+    "public": {
+      "summary": "Australia's largest not-for-profit health and aged care provider said cyber criminals had stolen data from its network.",
+      "what_it_means": "Patients may be contacted if their information was involved.",
+      "outcome": "Hospital services continued; the incident was reported to the Australian Cyber Security Centre."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" }
+    },
+    "sources": [
+      { "publisher": "St Vincent's Health Australia", "title": "Cyber incident statement", "date": "2023-12", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2023-court-services-victoria",
+    "title": "Court Services Victoria recordings breach",
+    "victim": "Court Services Victoria",
+    "scope": "australia",
+    "year": 2023,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "government",
+    "victim_country": "AU",
+    "au_states": ["VIC"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2023-11", "discovered": "2023-12-21", "disclosed": "2024-01-02" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Audio-visual recordings of court hearings"], "description": "Recordings of hearings from November–December 2023, possibly including some earlier ones." },
+    "public": {
+      "summary": "Hackers accessed the audio-visual recording network of Victoria's courts and may have taken recordings of court hearings, some involving sensitive matters.",
+      "what_it_means": "Court recordings can include witnesses and victims, which makes them highly sensitive.",
+      "outcome": "Courts notified people involved in affected hearings."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "Qilin ransomware group", "attributed_by": "Media reporting", "certainty": "reported" },
+      "dwell_time": { "detail": "About seven weeks (from 1 November to 21 December 2023).", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Court Services Victoria", "title": "Cyber incident statement", "date": "2024-01", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2024-change-healthcare",
+    "title": "Change Healthcare ransomware",
+    "victim": "Change Healthcare (UnitedHealth Group)",
+    "scope": "global_landmark",
+    "year": 2024,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "health",
+    "victim_country": "US",
+    "countries_affected": ["US"],
+    "dates": { "occurred": "2024-02", "discovered": "2024-02-21", "disclosed": "2024-02-21" },
+    "impact": { "people_affected": 190000000, "impact_band": "over_10m", "data_types": ["Health insurance details", "Medical records", "Social Security numbers"], "description": "Largest US health data breach — about 190 million people; payments to pharmacies and hospitals disrupted for weeks." },
+    "public": {
+      "summary": "Ransomware hit Change Healthcare, which processes a huge share of US medical insurance claims, disrupting pharmacies and hospital payments nationwide for weeks and exposing data on about 190 million people.",
+      "what_it_means": "A single, little-known service provider can be a weak point for a whole health system.",
+      "outcome": "UnitedHealth paid a US$22 million ransom. Its CEO testified before the US Congress."
+    },
+    "technical": {
+      "root_cause": { "value": "stolen_credentials", "detail": "Stolen credentials were used on a Citrix remote access portal that did not have multi-factor authentication.", "certainty": "known" },
+      "threat_actor": { "name": "ALPHV / BlackCat", "attributed_by": "UnitedHealth Group", "certainty": "known" },
+      "dwell_time": { "detail": "About nine days between initial access and the ransomware deployment.", "certainty": "known" },
+      "lessons": ["MFA on every remote access portal", "Plan for continuity when a critical supplier goes down"]
+    },
+    "sources": [
+      { "publisher": "US Senate Finance Committee", "title": "Testimony of UnitedHealth Group CEO Andrew Witty", "date": "2024-05", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2024-medisecure",
+    "title": "MediSecure prescription data breach",
+    "victim": "MediSecure",
+    "scope": "australia",
+    "year": 2024,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2024-04", "discovered": "2024-04", "disclosed": "2024-05-16" },
+    "impact": { "people_affected": 12900000, "impact_band": "over_10m", "data_types": ["Names", "Dates of birth", "Medicare numbers", "Prescription details", "Addresses"], "description": "About 12.9 million people whose electronic prescriptions passed through MediSecure (2019 data)." },
+    "public": {
+      "summary": "A ransomware attack on e-prescription provider MediSecure exposed prescription and Medicare details of about 12.9 million Australians — one of the country's largest health data breaches.",
+      "what_it_means": "Even companies you've never heard of may hold your health data because they work behind the scenes for doctors and pharmacies.",
+      "outcome": "MediSecure went into administration shortly after the breach became public."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": "MediSecure said the incident originated from a third-party vendor; no further detail disclosed.", "certainty": "reported" },
+      "lessons": ["Delete legacy data no longer needed (the stolen data was from 2019)"]
+    },
+    "sources": [
+      { "publisher": "Australian Government National Cyber Security Coordinator", "title": "Updates on the MediSecure cyber incident", "date": "2024-07", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2024-ticketek",
+    "title": "Ticketek Australia data breach",
+    "victim": "Ticketek Australia",
+    "scope": "australia",
+    "year": 2024,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "media",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2024-05", "discovered": "2024-05", "disclosed": "2024-05" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Names", "Email addresses", "Dates of birth"], "description": "Customer details held on a third-party cloud platform." },
+    "public": {
+      "summary": "Ticketek said customer names, emails and dates of birth stored on a third-party cloud platform had been accessed. It happened at the same time as a wave of breaches tied to stolen logins for the Snowflake cloud data platform.",
+      "what_it_means": "Leaked emails and birth dates are often used in targeted scam messages.",
+      "outcome": "Ticketek said no payment details or passwords were exposed."
+    },
+    "technical": {
+      "root_cause": { "value": "third_party_compromise", "detail": "Accessed via a third-party global cloud platform; media linked it to the 2024 campaign using stolen Snowflake customer credentials.", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Ticketek", "title": "Customer notice on cyber incident", "date": "2024-05", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2025-genea",
+    "title": "Genea IVF clinic data breach",
+    "victim": "Genea",
+    "scope": "australia",
+    "year": 2025,
+    "attack_types": ["ransomware", "data_breach"],
+    "sector": "health",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2025-02", "discovered": "2025-02", "disclosed": "2025-02" },
+    "impact": { "people_affected": null, "impact_band": "unknown", "data_types": ["Patient health information", "Contact details", "Medicare numbers"], "description": "Patient data stolen and partly published online." },
+    "public": {
+      "summary": "Attackers broke into IVF provider Genea's systems and stole patient data, some of which was later posted online by a ransomware group.",
+      "what_it_means": "Fertility treatment records are among the most private health information people have.",
+      "outcome": "Genea obtained a court injunction to stop the stolen data being shared."
+    },
+    "technical": {
+      "root_cause": { "value": "unknown", "detail": null, "certainty": "not_disclosed" },
+      "threat_actor": { "name": "Termite ransomware group", "attributed_by": "Leak-site claim reported by media", "certainty": "reported" }
+    },
+    "sources": [
+      { "publisher": "Genea", "title": "Cyber incident updates", "date": "2025-02", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2025-superannuation-credential-stuffing",
+    "title": "Superannuation funds credential-stuffing attacks",
+    "victim": "AustralianSuper, Rest, Hostplus, Insignia Financial, Australian Retirement Trust and others",
+    "scope": "australia",
+    "year": 2025,
+    "attack_types": ["credential_stuffing"],
+    "sector": "superannuation",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2025-03", "discovered": "2025-04", "disclosed": "2025-04-04" },
+    "impact": { "people_affected": null, "impact_band": "10k_100k", "data_types": ["Member account details"], "description": "Thousands of member accounts accessed across several funds; AustralianSuper reported four members lost a combined ~$500,000." },
+    "public": {
+      "summary": "Criminals used passwords leaked from other websites to break into members' online accounts at several large super funds at once. A few members had retirement savings withdrawn.",
+      "what_it_means": "Use a unique password and turn on two-step verification for your super account.",
+      "outcome": "The National Cyber Security Coordinator coordinated the response, and regulators pushed funds to adopt stronger login security."
+    },
+    "technical": {
+      "root_cause": { "value": "stolen_credentials", "detail": "Credential stuffing: usernames and passwords from earlier breaches tried in bulk against fund login pages without strong MFA.", "certainty": "known" },
+      "attack_chain": [
+        { "step": "Use leaked password lists from unrelated breaches", "attack_technique": "T1110.004" },
+        { "step": "Log in to member portals and change bank details or request withdrawals", "attack_technique": "T1078" }
+      ],
+      "fix_response": { "detail": "Funds locked affected accounts and accelerated multi-factor authentication.", "certainty": "known" },
+      "lessons": ["Mandatory MFA on financial accounts", "Detect bulk login attempts", "Extra checks before changing bank details"]
+    },
+    "sources": [
+      { "publisher": "Australian media", "title": "Coverage of superannuation fund attacks", "date": "2025-04", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  },
+  {
+    "id": "2025-qantas",
+    "title": "Qantas contact centre data breach",
+    "victim": "Qantas",
+    "scope": "australia",
+    "year": 2025,
+    "attack_types": ["data_breach", "supply_chain"],
+    "sector": "transport_logistics",
+    "victim_country": "AU",
+    "au_states": ["NATIONAL"],
+    "countries_affected": ["AU"],
+    "dates": { "occurred": "2025-06-30", "discovered": "2025-06-30", "disclosed": "2025-07-02" },
+    "impact": { "people_affected": 5700000, "impact_band": "1m_10m", "data_types": ["Names", "Email addresses", "Phone numbers", "Dates of birth", "Frequent flyer numbers"], "description": "About 5.7 million unique customers." },
+    "public": {
+      "summary": "Attackers targeted a contact centre and got into a third-party customer service platform used by Qantas, stealing details of about 5.7 million customers. The data was later published online.",
+      "what_it_means": "Be cautious of calls or emails mentioning your frequent flyer details — Qantas will not ask for your password.",
+      "outcome": "Qantas obtained a court injunction against the release of the data. It was linked to a wave of attacks on companies using Salesforce."
+    },
+    "technical": {
+      "root_cause": { "value": "social_engineering", "detail": "Reported voice-phishing of contact centre staff to gain access to a third-party Salesforce-based platform.", "certainty": "reported" },
+      "threat_actor": { "name": "Scattered Spider / \"Scattered Lapsus$ Hunters\"", "attributed_by": "Media and security-industry reporting", "certainty": "reported" },
+      "lessons": ["Verify identity strictly for helpdesk and contact centre requests", "Restrict third-party app connections to CRM platforms"]
+    },
+    "sources": [
+      { "publisher": "Qantas", "title": "Cyber incident updates", "date": "2025-07", "url": null }
+    ],
+    "review_status": "draft",
+    "last_updated": "2026-12-12"
+  }
+]
