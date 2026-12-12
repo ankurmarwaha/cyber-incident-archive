@@ -5,8 +5,10 @@ plus global landmark incidents since 1988. Visitors can filter by **year, locati
 attack type and sector**, and open any incident for a plain-English summary with an optional
 **Go Deep** technical layer (root cause, attack chain, CVEs, threat actor, fix and lessons).
 
-> ⚠️ Seed records are drafts written from public reporting. Every record has
-> `review_status: "draft"` until its facts are checked against linked sources.
+> All 48 seed records were checked against public sources (regulators, courts,
+> company statements and major media) in December 2026 and are marked
+> `review_status: "verified"`. Facts that rest only on media or researcher
+> reporting carry `certainty: "reported"`. New records start as `draft`.
 
 ## Structure
 
@@ -37,6 +39,6 @@ Then open http://localhost:8000. (Opening `index.html` directly won't work becau
 
 ## Next steps
 
-- Verify each seed record against primary sources and add URLs + archive links
+- Add Wayback Machine archive links for every source
 - Expand Australian coverage 2018–today using OAIC NDB reports, ASX announcements and ASD reports
 - Automated ingestion pipeline (news/regulator feeds → LLM extraction → review queue)
